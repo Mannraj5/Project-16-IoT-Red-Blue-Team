@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Byte-compile Python scripts
+        run: python -m py_compile scripts/*.py
+      - name: Check Suricata rule syntax (basic)
+        run: |
+          # join line-continuations, then ensure every rule has an sid
+          unfolded=$(sed ':a;/\\$/{N;s/\\\n//;ba}' detection/local.rules)
+          if echo "$unfolded" | grep -E '^[[:space:]]*(alert|drop|reject|pass)\b' | grep -vq 'sid:'; then
+            echo "A Suricata rule is missing an sid"; exit 1
+          fi
+          echo "Suricata rules OK"
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

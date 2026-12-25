@@ -1,0 +1,20 @@
+# gitleaks config for this lab repo.
+# This project intentionally contains OWASP IoTGoat's *publicly documented*
+# default credentials (published on the IoTGoat wiki and in Mirai's public
+# default-password list) as part of the credential-cracking wordlist and the
+# write-ups. They are training defaults for a deliberately insecure target,
+# not real secrets. The allowlist below keeps those known lab values from
+# being flagged while still scanning everything else.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "IoTGoat public training defaults and lab-only files"
+paths = [
+  '''scripts/iot_creds.txt''',
+]
+regexes = [
+  '''7ujMko0.*''',              # Mirai/IoTGoat public default password
+  '''iotgoat[a-z]*password''',  # IoTGoat documented default web password
+]

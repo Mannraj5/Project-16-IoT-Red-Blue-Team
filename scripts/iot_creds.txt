@@ -1,0 +1,44 @@
+# Custom IoT / Mirai default-credential wordlist (passwords).
+# These are PUBLICLY DOCUMENTED default passwords shipped by insecure IoT
+# devices and abused by the Mirai botnet - not secrets. Used with John the
+# Ripper to crack IoTGoat's firmware hashes offline, where common human-password
+# lists like rockyou fail because IoT defaults are not in them.
+#
+#   john --format=md5crypt --wordlist=iot_creds.txt shadow.txt
+#
+7ujMko0vizxv
+7ujMko0admin
+xc3511
+vizxv
+admin
+password
+default
+root
+12345
+54321
+888888
+666666
+1234
+guest
+service
+support
+user
+admin1234
+klv123
+klv1234
+jvbzd
+anko
+zlxx.
+ikwb
+dreambox
+realtek
+system
+GM8182
+hi3518
+juantech
+hunt5759
+zte521
+1111111
+meinsm
+tech
+fucker

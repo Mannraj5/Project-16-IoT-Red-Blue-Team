@@ -1,0 +1,29 @@
+# Virtual machine images and disks (kept locally, never committed)
+*.vdi
+*.vmdk
+*.ova
+*.img
+*.bin
+IoTGoat*/
+
+# Firmware working directory (extracted filesystems)
+firmware-extract/
+_*.extracted/
+
+# Packet captures can be large / may contain lab data
+*.pcap
+*.pcapng
+
+# Video
+*.mp4
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

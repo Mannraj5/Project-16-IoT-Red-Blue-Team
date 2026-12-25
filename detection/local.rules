@@ -1,0 +1,73 @@
+# Blue Team custom Suricata rules for the IoTGoat Red/Blue lab.
+#
+# Design principle: CONTENT-BASED, not port-based. Each rule matches the
+# behaviour or payload of a specific attack stage, so it keeps working even if
+# the attacker changes ports. Port-only rules are included only as a coarse
+# backstop and are clearly marked.
+#
+# Variables assumed (set in suricata.yaml or override here):
+#   HOME_NET  = [192.168.1.0/24]   (the iotlab network)
+#   TARGET    = 192.168.1.1        (IoTGoat)
+#   ATTACKER  = 192.168.1.50       (Kali)
+#
+# Load:  suricata -S detection/local.rules -i eth0
+# Test:  suricata -S detection/local.rules -r capture.pcap
+
+# ---------------------------------------------------------------------------
+# 1. Reconnaissance - port scan (one source touching many ports quickly)
+# ---------------------------------------------------------------------------
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"IOTLAB RECON Possible TCP port scan"; \
+    flags:S; flow:to_server; \
+    threshold:type threshold, track by_src, count 30, seconds 5; \
+    classtype:attempted-recon; sid:1000001; rev:1;)
+
+# ---------------------------------------------------------------------------
+# 2. EXPLOITATION - command injection on the IoTGoat LuCI cmdinject endpoint
+#    (headline detection: matches the request URI + shell metacharacters)
+# ---------------------------------------------------------------------------
+alert http $HOME_NET any -> $HOME_NET any (msg:"IOTLAB EXPLOIT IoTGoat LuCI command-injection attempt (cmdinject)"; \
+    flow:to_server,established; \
+    http.uri; content:"/admin/iotgoat/cmdinject"; nocase; \
+    http.request_body; pcre:"/[;|`&]|\x25(3B|7C|60)/i"; \
+    classtype:web-application-attack; priority:1; sid:1000002; rev:1;)
+
+# 2b. Reverse-shell fragments inside the injected web request
+alert http $HOME_NET any -> $HOME_NET any (msg:"IOTLAB EXPLOIT Reverse-shell payload in web request"; \
+    flow:to_server,established; http.request_body; \
+    content:"mkfifo"; nocase; content:"/bin/sh"; nocase; distance:0; \
+    classtype:web-application-attack; priority:1; sid:1000003; rev:1;)
+
+# ---------------------------------------------------------------------------
+# 3. FINDING - shipped shellback backdoor (content match on its banner,
+#    not merely the port)
+# ---------------------------------------------------------------------------
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"IOTLAB BACKDOOR IoTGoat shellback banner (cleartext root backdoor)"; \
+    flow:established; content:"Successfully Connected to IoTGoat"; nocase; \
+    classtype:trojan-activity; priority:1; sid:1000004; rev:1;)
+
+# 3b. Port-only backstop for the shellback port (coarse; marked low priority)
+alert tcp $HOME_NET any -> $HOME_NET 5515 (msg:"IOTLAB BACKDOOR Connection to shellback port 5515 (port-based backstop)"; \
+    flow:to_server; flags:S; classtype:trojan-activity; priority:3; sid:1000005; rev:1;)
+
+# ---------------------------------------------------------------------------
+# 4. INSTALLATION / C2 - interactive root shell content over the backdoor
+# ---------------------------------------------------------------------------
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"IOTLAB C2 Interactive root shell content (uid=0 / BusyBox prompt)"; \
+    flow:established; content:"uid=0("; \
+    classtype:trojan-activity; priority:1; sid:1000006; rev:1;)
+
+# 4b. Persistence bind-shell on 9999 (port backstop)
+alert tcp $HOME_NET any -> $HOME_NET 9999 (msg:"IOTLAB PERSIST Connection to persistence backdoor port 9999 (port-based backstop)"; \
+    flow:to_server; flags:S; classtype:trojan-activity; priority:2; sid:1000007; rev:1;)
+
+# ---------------------------------------------------------------------------
+# 5. ACTIONS ON OBJECTIVES - data exfiltration (shadow-file content leaving
+#    the device + unusual outbound flow)
+# ---------------------------------------------------------------------------
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"IOTLAB EXFIL Shadow-file content in transit (credential store theft)"; \
+    flow:established; content:"root:"; content:":0:0:"; distance:0; \
+    classtype:policy-violation; priority:1; sid:1000008; rev:1;)
+
+# 5b. Outbound transfer from the device on the exfil port (flow backstop)
+alert tcp $HOME_NET any -> $HOME_NET 4444 (msg:"IOTLAB EXFIL Outbound data transfer to attacker on 4444 (flow backstop)"; \
+    flow:to_server,established; classtype:policy-violation; priority:2; sid:1000009; rev:1;)
