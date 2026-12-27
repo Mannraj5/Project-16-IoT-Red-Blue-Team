@@ -15,7 +15,7 @@ changes ports.
 | Stage | Indicator | Detection |
 |-------|-----------|-----------|
 | Reconnaissance | Burst of connects across many ports, many RSTs | Suricata port-scan / threshold rule + Wireshark |
-| Delivery/Exploitation | HTTP POST to `cmdinject` with shell metacharacters | **Content-match Suricata rule** on the request |
+| Delivery/Exploitation | HTTP POST to the `webcmd` action with shell metacharacters | **Content-match Suricata rule** on the request |
 | Exploitation (backdoor finding) | Cleartext root shell on 5515 | Content-match on the backdoor banner |
 | Installation | New listener on 9999; reverse-shell content | Content-match on reverse-shell payload |
 | C2 / Actions on Objectives | Unusual outbound transfer on 4444 | Flow + content rule; Wireshark Follow TCP Stream |

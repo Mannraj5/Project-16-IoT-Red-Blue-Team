@@ -50,11 +50,13 @@ john --format=md5crypt --wordlist=iot_creds.txt shadow.txt  # cracked
 ## Mapping the web attack surface
 
 Offline analysis also exposes the **web attack surface** that the exploitation
-stage uses. The firmware's LuCI controllers include the IoTGoat challenge
-endpoint `/cgi-bin/luci/admin/iotgoat/cmdinject`, and the web interface's
-administrative login is a documented hardcoded default. Finding the vulnerable
-endpoint and its authentication offline means I walk into the exploitation stage
-already knowing exactly where the command-injection flaw is.
+stage uses. The firmware's LuCI controller `iotgoat.lua` includes the IoTGoat
+`cmdinject` challenge page and the **`webcmd`** action it submits to
+(`/cgi-bin/luci/admin/iotgoat/webcmd`), whose handler runs the `cmd` form value
+directly as root. The web interface's administrative login is a documented
+hardcoded default. Finding the vulnerable action and its authentication offline
+means I walk into the exploitation stage already knowing exactly where the
+command-injection flaw is.
 
 **ATT&CK:** T1591 Gather Victim Info · T1110 Brute Force (offline hash
 cracking) · T1552.001 Unsecured Credentials: Credentials In Files.

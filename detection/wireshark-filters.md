@@ -7,8 +7,8 @@ on the monitor VM.
 |------|----------------|
 | Port scan (lots of SYN/RST) | `tcp.flags.syn==1 && tcp.flags.ack==0` or `tcp.flags.reset==1` |
 | Traffic to the target only | `ip.addr==192.168.1.1` |
-| The command-injection request | `http.request.uri contains "cmdinject"` |
-| The LuCI web interface | `tcp.port==443 && ip.addr==192.168.1.1` |
+| The command-injection request | `http.request.uri contains "webcmd"` |
+| The LuCI web interface | `(tcp.port==80 || tcp.port==443) && ip.addr==192.168.1.1` |
 | The shellback backdoor session | `tcp.port==5515` |
 | The persistence backdoor | `tcp.port==9999` |
 | The exfiltration channel | `tcp.port==4444` |

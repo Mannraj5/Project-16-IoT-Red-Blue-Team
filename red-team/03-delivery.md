@@ -5,17 +5,18 @@ web interface and authenticating to it.
 
 ## Reaching the LuCI interface
 
-The LuCI web configuration interface listens on `443/tcp`. From Kali I confirmed
-it was reachable and that the command-injection controller existed behind the
-admin login:
+The LuCI web configuration interface listens on `80/tcp` and `443/tcp`. The
+attack is run over **cleartext HTTP (80)** so the monitoring host can inspect
+the exploit traffic. From Kali I confirmed LuCI was reachable and that the
+command-injection page existed behind the admin login:
 
 ```bash
-curl -sk https://192.168.1.1/cgi-bin/luci/admin/iotgoat/cmdinject -I
+curl -s http://192.168.1.1/cgi-bin/luci/admin/iotgoat/cmdinject -I
 ```
 
 ## Authenticating
 
-The `cmdinject` endpoint is **post-authentication** — it sits behind LuCI's
+The `cmdinject` page and its `webcmd` action are **post-authentication** — they sit behind LuCI's
 admin session. IoTGoat's web admin account uses a hardcoded default password
 (documented on the OWASP IoTGoat wiki and recovered during firmware analysis),
 so I authenticated to LuCI as the admin user to obtain a valid session cookie

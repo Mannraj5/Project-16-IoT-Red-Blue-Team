@@ -8,7 +8,7 @@ security posture.
 
 | Weakness | Fix |
 |----------|-----|
-| Command-injection RCE in LuCI | Remove/patch the `iotgoat` cmdinject controller; treat all web input as untrusted |
+| Command-injection RCE in LuCI | Remove/patch the `iotgoat` controller (the `cmdinject` page and its `webcmd` action); treat all web input as untrusted |
 | Hidden `shellback` backdoor (5515) | Remove `/usr/bin/shellback` and `/etc/init.d/shellback`; rebuild from known-good firmware |
 | My persistence service (9999) | Remove `/etc/init.d/update`; disable + delete |
 | Hardcoded / default credentials | Replace root and web-admin passwords with strong unique values |
@@ -21,8 +21,8 @@ security posture.
 After applying the fixes, the same attack is run again to confirm the posture
 change:
 
-1. **RCE:** the `cmdinject` request now returns an error / 404 instead of
-   executing — no root shell.
+1. **RCE:** an authenticated request to the `webcmd` action now returns 404
+   instead of executing — no root shell.
 2. **Backdoor:** connecting to 5515 is refused (service removed).
 3. **Persistence:** after reboot, nothing listens on 9999.
 4. **Credentials:** the custom wordlist no longer cracks the new password hashes.

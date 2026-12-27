@@ -16,12 +16,13 @@ window.
 
 ## Exploitation — the command injection (headline detection)
 
-The strongest new detection is for the RCE itself. The exploit sends an HTTP
-request to `/cgi-bin/luci/admin/iotgoat/cmdinject` whose parameters contain
-**shell metacharacters** (`;`, `|`, backticks) and reverse-shell fragments
-(`mkfifo`, `/bin/sh`, `nc`). A content-based Suricata rule matches the request
-URI together with those injection markers, so it alerts on the *act of
-exploitation* regardless of which port or payload variant is used.
+The strongest new detection is for the RCE itself. The exploit sends a cleartext
+HTTP request to the `webcmd` action (`/cgi-bin/luci/admin/iotgoat/webcmd`) whose
+`cmd` parameter contains **shell metacharacters** (`;`, `|`, backticks) and
+reverse-shell fragments (`mkfifo`, `/bin/sh`, `nc`). A content-based Suricata
+rule (SID 1000002) matches the request URI together with those injection
+markers, so it alerts on the *act of exploitation* regardless of which port or
+payload variant is used.
 
 ![Suricata alert on the command-injection request](../evidence/18-rce-detection.png)
 

@@ -9,7 +9,7 @@ labelled as such and given lower priority.
 | SID | Stage | What it matches |
 |-----|-------|-----------------|
 | 1000001 | Reconnaissance | One source opening 30+ connections in 5 s (scan) |
-| 1000002 | Exploitation | HTTP request to `…/iotgoat/cmdinject` containing shell metacharacters |
+| 1000002 | Exploitation | HTTP request to `…/iotgoat/webcmd` containing shell metacharacters |
 | 1000003 | Exploitation | Reverse-shell fragments (`mkfifo` + `/bin/sh`) in a web request body |
 | 1000004 | Backdoor finding | The `shellback` cleartext banner (content, not port) |
 | 1000005 | Backdoor finding | SYN to port 5515 (port backstop, low priority) |

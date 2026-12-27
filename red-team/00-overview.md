@@ -25,10 +25,11 @@ out a root shell to anyone who connects. Connecting to a pre-opened backdoor is
 leads with the device's documented **authenticated command-injection flaw** in
 the LuCI web interface instead:
 
-- **Endpoint:** `/cgi-bin/luci/admin/iotgoat/cmdinject`
+- **Endpoint:** the `cmdinject` page, which submits to the `webcmd` action at
+  `/cgi-bin/luci/admin/iotgoat/webcmd`
 - **Class:** OS command injection (CWE-78)
-- **Impact:** input is passed to a shell and executed **as root**, giving
-  remote code execution and a full root reverse shell.
+- **Impact:** the `cmd` value is passed to a shell and executed **as root**,
+  giving remote code execution and a full root reverse shell.
 
 The shipped `shellback` backdoor and the telnet service on 65534 are still
 **reported as findings** (they are real weaknesses, and the Blue Team writes

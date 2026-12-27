@@ -7,7 +7,7 @@ detection is **content-based** (matches payload/behaviour) or a coarser
 | Red Team action | Indicator of compromise | Detection | Type | Rule |
 |-----------------|-------------------------|-----------|------|------|
 | Nmap scan | 30+ connects to many ports in seconds; RST storm | Threshold on SYNs per source | behaviour | SID 1000001 |
-| cmdinject RCE | HTTP request to `…/iotgoat/cmdinject` with `;` `|` `` ` `` | URI + metacharacter content match | **content** | SID 1000002 |
+| webcmd RCE | HTTP request to `…/iotgoat/webcmd` with `;` `|` `` ` `` | URI + metacharacter content match | **content** | SID 1000002 |
 | Reverse shell delivery | `mkfifo` + `/bin/sh` in request body | payload content match | **content** | SID 1000003 |
 | shellback backdoor use | Banner "Successfully Connected to IoTGoat" | banner content match | **content** | SID 1000004 |
 | shellback backdoor use | SYN to 5515 | port match | backstop | SID 1000005 |

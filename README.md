@@ -35,7 +35,7 @@ Build details: [`lab-guide/`](lab-guide/).
 | Reconnaissance | Nmap service/OS scan | [01](red-team/01-reconnaissance.md) |
 | Weaponisation | Offline firmware analysis (binwalk), offline hash cracking | [02](red-team/02-weaponisation-firmware-analysis.md) |
 | Delivery | Reach + authenticate to LuCI | [03](red-team/03-delivery.md) |
-| **Exploitation** | **cmdinject command-injection RCE → root** | [04](red-team/04-exploitation-rce.md) |
+| **Exploitation** | **Command-injection (`webcmd`) RCE → root** | [04](red-team/04-exploitation-rce.md) |
 | Installation | Reboot-persistent init-service backdoor | [05](red-team/05-installation-persistence.md) |
 | Command & Control | Root channel over reverse shell | [06](red-team/06-command-and-control.md) |
 | Actions on Objectives | Exfiltrate the credential store | [07](red-team/07-actions-on-objectives-exfil.md) |
