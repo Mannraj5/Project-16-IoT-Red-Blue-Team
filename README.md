@@ -94,5 +94,5 @@ evidence/    redacted screenshots
 
 ## Demo
 
-A short video walkthrough (environment, attack, defence, hardening) is linked
-here once recorded.
+Video walkthrough (environment, attack, defence, hardening):
+**https://youtu.be/VTh979gKxJ8**
